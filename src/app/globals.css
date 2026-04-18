@@ -1,26 +1,193 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* ── Colors ── */
+  --color-bg:          #07070f;
+  --color-surface:     #0d0d1a;
+  --color-surface-2:   #131324;
+  --color-border:      #1a1a35;
+  --color-border-bright: #252550;
+
+  --color-teal:        #00d9bb;
+  --color-teal-dim:    #00d9bb99;
+  --color-teal-glow:   #00d9bb26;
+  --color-teal-bright: #00fff0;
+
+  --color-mk-purple:   #7c3aed;
+  --color-mk-amber:    #f59e0b;
+  --color-mk-cyan:     #22d3ee;
+  --color-mk-green:    #22c55e;
+  --color-mk-red:      #ef4444;
+
+  --color-text:        #e2e8f0;
+  --color-muted:       #94a3b8;
+  --color-faint:       #475569;
+
+  /* ── Fonts ── */
+  --font-display:  var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:     var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-body:     var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* ── Animations ── */
+  --animate-fade-up:    fadeUp 0.6s ease-out forwards;
+  --animate-fade-in:    fadeIn 0.5s ease-out forwards;
+  --animate-glitch:     glitch 5s infinite;
+  --animate-scanline:   scanline 3s linear infinite;
+  --animate-pulse-glow: pulseGlow 2.5s ease-in-out infinite;
+  --animate-float:      float 6s ease-in-out infinite;
+  --animate-blink:      blink 1s step-end infinite;
+  --animate-spin-slow:  spin 25s linear infinite;
+  --animate-dash:       dashDraw 0.4s ease-out forwards;
+  --animate-noise:      noiseMove 0.5s steps(2) infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── Keyframes ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes glitch {
+  0%, 87%, 100% { transform: translate(0); filter: none; }
+  88% { transform: translate(-3px, 1px); filter: hue-rotate(90deg) brightness(1.5); }
+  89% { transform: translate(3px, -1px); filter: hue-rotate(-90deg); }
+  90% { transform: translate(0); }
+  91% { transform: translate(-2px, 2px); filter: saturate(3); }
+  92% { transform: translate(2px, -2px); }
+  93% { transform: translate(0); filter: none; }
+}
+@keyframes scanline {
+  0%   { transform: translateY(-100%); opacity: 0.08; }
+  100% { transform: translateY(300%); opacity: 0.03; }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 8px var(--color-teal-glow), 0 0 16px var(--color-teal-glow); }
+  50%       { box-shadow: 0 0 20px var(--color-teal-dim), 0 0 40px var(--color-teal-glow), 0 0 60px var(--color-teal-glow); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-18px); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+@keyframes dashDraw {
+  from { width: 0; opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes noiseMove {
+  0%  { clip-path: inset(10% 0 85% 0); }
+  25% { clip-path: inset(40% 0 43% 0); }
+  50% { clip-path: inset(70% 0 20% 0); }
+  75% { clip-path: inset(5%  0 75% 0); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  cursor: none;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Dot-grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, #1a1a3560 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-teal); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-teal-bright); }
+
+/* ── Selection ── */
+::selection {
+  background: var(--color-teal-glow);
+  color: var(--color-teal-bright);
+}
+
+/* ── Glow utilities ── */
+.glow-teal { text-shadow: 0 0 20px var(--color-teal-dim), 0 0 40px var(--color-teal-glow); }
+.glow-purple { text-shadow: 0 0 20px #7c3aed99, 0 0 40px #7c3aed26; }
+.glow-amber { text-shadow: 0 0 20px #f59e0b99, 0 0 40px #f59e0b26; }
+.box-glow-teal { box-shadow: 0 0 20px var(--color-teal-glow), inset 0 0 20px var(--color-teal-glow); }
+
+/* ── Glass morphism ── */
+.glass {
+  background: rgba(13, 13, 26, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+}
+
+/* ── ASCII art container ── */
+.ascii-art {
+  font-family: var(--font-mono);
+  line-height: 1.2;
+  user-select: none;
+  white-space: pre;
+}
+
+/* ── Custom cursor ── */
+.cursor-dot {
+  width: 8px; height: 8px;
+  background: var(--color-teal);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+  box-shadow: 0 0 10px var(--color-teal-dim);
+}
+.cursor-ring {
+  width: 32px; height: 32px;
+  border: 1.5px solid var(--color-teal-dim);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease-out;
+}
+.cursor-trail {
+  width: 4px; height: 4px;
+  background: var(--color-teal);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0.4;
+  transform: translate(-50%, -50%);
+}
+
+/* ── Noise overlay on ASCII ── */
+.ascii-noise::before {
+  content: attr(data-noise);
+  position: absolute;
+  inset: 0;
+  color: var(--color-teal-dim);
+  animation: noiseMove 0.4s steps(2) infinite;
+  pointer-events: none;
+  clip-path: inset(40% 0 43% 0);
 }
