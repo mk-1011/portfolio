@@ -41,13 +41,13 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="font-display font-bold text-xl group">
             <span className="text-teal glow-teal">{personal.initials}</span>
-            <span className="text-muted group-hover:text-text transition-colors">.dev</span>
           </Link>
 
           {/* Desktop links */}
           <ul className="hidden md:flex items-center gap-1">
             {NAV_LINKS.map(({ label, href }) => {
-              const active = href === pathname || (href !== "/" && pathname.startsWith(href.split("#")[0]))
+              const isHashLink = href.includes("#")
+              const active = !isHashLink && (href === pathname || (href !== "/" && pathname.startsWith(href)))
               return (
                 <li key={label}>
                   <Link

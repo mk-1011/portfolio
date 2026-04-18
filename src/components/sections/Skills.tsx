@@ -38,8 +38,7 @@ export default function Skills() {
                 className="relative px-4 py-2 rounded-md font-mono text-sm transition-all duration-200"
                 style={{
                   color: isActive ? color : "var(--color-muted)",
-                  borderColor: isActive ? color : "var(--color-border)",
-                  border: "1px solid",
+                  border: `1px solid ${isActive ? color : "var(--color-border)"}`,
                   background: isActive ? `${color}15` : "transparent",
                   boxShadow: isActive ? `0 0 12px ${color}30` : "none",
                 }}
@@ -50,46 +49,41 @@ export default function Skills() {
           })}
         </div>
 
-        {/* Skill bars */}
+        {/* Skill tags */}
         <AnimatePresence mode="wait">
           <motion.div
             key={active}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="grid sm:grid-cols-2 gap-4"
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] as [number,number,number,number] }}
+            className="flex flex-wrap gap-3"
           >
-            {list.map(({ name, level }, i) => {
+            {list.map(({ name }, i) => {
               const color = CATEGORY_COLORS[active]
               return (
-                <motion.div
+                <motion.span
                   key={name}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05, duration: 0.4 }}
-                  className="p-4 rounded-xl border border-border bg-surface/60 hover:border-opacity-60 transition-all duration-200 group"
-                  style={{ "--c": color } as React.CSSProperties}
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: i * 0.04, duration: 0.3 }}
+                  whileHover={{ scale: 1.06, y: -2 }}
+                  className="px-4 py-2 rounded-lg font-mono text-sm cursor-default select-none transition-shadow duration-200"
+                  style={{
+                    color,
+                    border: `1px solid ${color}40`,
+                    background: `${color}10`,
+                    boxShadow: `0 0 0 0 ${color}`,
+                  }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLElement).style.boxShadow = `0 0 14px ${color}40`
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLElement).style.boxShadow = `0 0 0 0 ${color}`
+                  }}
                 >
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="font-mono text-sm text-text group-hover:text-[var(--c)] transition-colors">
-                      {name}
-                    </span>
-                    <span className="font-mono text-xs text-faint">{level}%</span>
-                  </div>
-                  <div className="h-1 rounded-full bg-border overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${level}%` }}
-                      transition={{ duration: 1, delay: i * 0.05 + 0.2, ease: [0.22, 1, 0.36, 1] }}
-                      className="h-full rounded-full"
-                      style={{
-                        background: `linear-gradient(90deg, ${color}, ${color}80)`,
-                        boxShadow: `0 0 8px ${color}60`,
-                      }}
-                    />
-                  </div>
-                </motion.div>
+                  {name}
+                </motion.span>
               )
             })}
           </motion.div>

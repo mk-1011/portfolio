@@ -34,13 +34,17 @@ export default function AsciiArt({ className = "" }: { className?: string }) {
         setBuilt(true)
         return
       }
+      const snapLine = lineI
+      const snapChar = charI
       setLines((prev) => {
         const next = [...prev]
-        next[lineI] = PORTRAIT[lineI].slice(0, charI + 1)
+        if (PORTRAIT[snapLine] !== undefined) {
+          next[snapLine] = PORTRAIT[snapLine].slice(0, snapChar + 1)
+        }
         return next
       })
       charI++
-      if (charI >= PORTRAIT[lineI].length) {
+      if (charI >= (PORTRAIT[lineI]?.length ?? 0)) {
         lineI++
         charI = 0
       }

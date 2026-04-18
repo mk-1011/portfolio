@@ -21,27 +21,37 @@ const LETTER_VARIANTS = {
 }
 
 function AnimatedName({ name }: { name: string }) {
+  const words = name.split(" ")
+  let globalIdx = 0
   return (
     <h1
       className="font-display font-bold text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-none tracking-tight"
       style={{ perspective: "800px" }}
     >
-      {name.split("").map((ch, i) => (
-        <motion.span
-          key={i}
-          custom={i}
-          variants={LETTER_VARIANTS}
-          initial="hidden"
-          animate="visible"
-          className={ch === " " ? "mr-4" : "inline-block"}
-          style={{
-            background: ch === " " ? "transparent" : "linear-gradient(135deg, #e2e8f0 30%, #00d9bb)",
-            WebkitBackgroundClip: ch === " " ? undefined : "text",
-            WebkitTextFillColor: ch === " " ? undefined : "transparent",
-          }}
-        >
-          {ch}
-        </motion.span>
+      {words.map((word, wi) => (
+        <span key={wi} className="inline-block whitespace-nowrap">
+          {word.split("").map((ch) => {
+            const i = globalIdx++
+            return (
+              <motion.span
+                key={i}
+                custom={i}
+                variants={LETTER_VARIANTS}
+                initial="hidden"
+                animate="visible"
+                className="inline-block"
+                style={{
+                  background: "linear-gradient(135deg, #e2e8f0 30%, #00d9bb)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                }}
+              >
+                {ch}
+              </motion.span>
+            )
+          })}
+          {wi < words.length - 1 && <span className="inline-block w-4 sm:w-6" />}
+        </span>
       ))}
     </h1>
   )
