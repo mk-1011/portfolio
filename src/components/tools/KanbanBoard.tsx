@@ -1,25 +1,10 @@
 "use client"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Plus, Trash2, ChevronRight, ChevronLeft } from "lucide-react"
+import { type Task, type Priority, type Column, PRIORITY_CONFIG, LS_KEY as LSKEY } from "./TaskManager"
 
-type Priority = "low" | "medium" | "high"
-type Column   = "todo" | "in-progress" | "done"
-
-interface Task {
-  id: string
-  text: string
-  done: boolean
-  priority: Priority
-  createdAt: number
-  column?: Column
-}
-
-const PRIORITY_CFG: Record<Priority, { color: string; label: string }> = {
-  low:    { color: "#22d3ee", label: "Low" },
-  medium: { color: "#f59e0b", label: "Med" },
-  high:   { color: "#ef4444", label: "High" },
-}
+type KTask = Task
 
 const COLS: { id: Column; label: string; color: string }[] = [
   { id: "todo",        label: "Todo",        color: "#475569" },
@@ -27,52 +12,54 @@ const COLS: { id: Column; label: string; color: string }[] = [
   { id: "done",        label: "Done",        color: "#00d9bb" },
 ]
 
-const LS_KEY = "mk-tasks"
-
-function getCol(task: Task): Column {
+function getCol(task: KTask): Column {
   return task.column ?? (task.done ? "done" : "todo")
 }
 
 export default function KanbanBoard() {
-  const [tasks, setTasks]       = useState<Task[]>([])
-  const [newText, setNewText]   = useState("")
-  const [newPri, setNewPri]     = useState<Priority>("medium")
+  const [tasks,    setTasks]   = useState<KTask[]>([])
+  const [newText,  setNewText] = useState("")
+  const [newPri,   setNewPri]  = useState<Priority>("medium")
+  const loadedRef              = useRef(false)
 
+  // Load once on mount
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(LS_KEY)
+      const raw = localStorage.getItem(LSKEY)
       if (raw) {
-        const parsed: Task[] = JSON.parse(raw)
+        const parsed: KTask[] = JSON.parse(raw)
         setTasks(parsed.map(t => ({ ...t, column: t.column ?? (t.done ? "done" : "todo") })))
       }
     } catch {}
+    loadedRef.current = true
   }, [])
 
-  function persist(updated: Task[]) {
-    setTasks(updated)
-    localStorage.setItem(LS_KEY, JSON.stringify(updated))
-  }
+  // Save only after initial load (prevents wiping data on mount)
+  useEffect(() => {
+    if (!loadedRef.current) return
+    localStorage.setItem(LSKEY, JSON.stringify(tasks))
+  }, [tasks])
 
   function addTask() {
     if (!newText.trim()) return
-    persist([
-      { id: crypto.randomUUID(), text: newText.trim(), done: false, priority: newPri, createdAt: Date.now(), column: "todo" },
-      ...tasks,
+    setTasks(prev => [
+      { id: crypto.randomUUID(), text: newText.trim(), done: false, priority: newPri, createdAt: Date.now(), column: "todo" as Column },
+      ...prev,
     ])
     setNewText("")
   }
 
   function moveTask(id: string, to: Column) {
-    persist(tasks.map(t => t.id === id ? { ...t, column: to, done: to === "done" } : t))
+    setTasks(prev => prev.map(t => t.id === id ? { ...t, column: to, done: to === "done" } : t))
   }
 
   function removeTask(id: string) {
-    persist(tasks.filter(t => t.id !== id))
+    setTasks(prev => prev.filter(t => t.id !== id))
   }
 
   return (
     <div className="space-y-5">
-      {/* Add task row */}
+      {/* Add card row */}
       <div className="flex gap-2 flex-wrap">
         <input
           value={newText}
@@ -82,18 +69,18 @@ export default function KanbanBoard() {
           className="flex-1 min-w-40 bg-surface border border-border rounded-lg px-4 py-2.5 text-sm text-text placeholder:text-faint focus:outline-none focus:border-teal/60 font-body transition-all"
         />
         <div className="flex gap-1">
-          {(Object.keys(PRIORITY_CFG) as Priority[]).map(p => (
+          {(Object.keys(PRIORITY_CONFIG) as Priority[]).map(p => (
             <button
               key={p}
               onClick={() => setNewPri(p)}
               className="px-2.5 py-2.5 rounded-lg border font-mono text-[11px] transition-all"
               style={{
-                borderColor: newPri === p ? PRIORITY_CFG[p].color : "var(--color-border)",
-                color:        newPri === p ? PRIORITY_CFG[p].color : "var(--color-faint)",
-                background:   newPri === p ? `${PRIORITY_CFG[p].color}15` : "transparent",
+                borderColor: newPri === p ? PRIORITY_CONFIG[p].color : "var(--color-border)",
+                color:        newPri === p ? PRIORITY_CONFIG[p].color : "var(--color-faint)",
+                background:   newPri === p ? `${PRIORITY_CONFIG[p].color}15` : "transparent",
               }}
             >
-              {PRIORITY_CFG[p].label}
+              {PRIORITY_CONFIG[p].label}
             </button>
           ))}
         </div>
@@ -134,7 +121,7 @@ export default function KanbanBoard() {
               <div className="flex flex-col gap-2 flex-1">
                 <AnimatePresence>
                   {colTasks.map(task => {
-                    const pc      = PRIORITY_CFG[task.priority]
+                    const pc      = PRIORITY_CONFIG[task.priority]
                     const prevCol = COLS[ci - 1]?.id
                     const nextCol = COLS[ci + 1]?.id
                     return (
@@ -148,9 +135,12 @@ export default function KanbanBoard() {
                         className="p-3 rounded-lg border border-border bg-surface group"
                         style={{ borderLeft: `3px solid ${pc.color}` }}
                       >
-                        <p className={`text-sm leading-snug mb-2.5 ${task.done ? "line-through text-faint" : "text-text"}`}>
+                        <p className={`text-sm leading-snug mb-1 ${task.done ? "line-through text-faint" : "text-text"}`}>
                           {task.text}
                         </p>
+                        {task.dueDate && (
+                          <p className="font-mono text-[9px] text-faint mb-2">due {task.dueDate}</p>
+                        )}
                         <div className="flex items-center justify-between">
                           <span
                             className="font-mono text-[10px] px-1.5 py-0.5 rounded"
@@ -160,28 +150,19 @@ export default function KanbanBoard() {
                           </span>
                           <div className="flex gap-0.5">
                             {prevCol && (
-                              <button
-                                onClick={() => moveTask(task.id, prevCol)}
-                                title="Move left"
-                                className="p-1 rounded text-faint hover:text-mk-purple transition-colors"
-                              >
+                              <button onClick={() => moveTask(task.id, prevCol)} title="Move left"
+                                className="p-1 rounded text-faint hover:text-mk-purple transition-colors">
                                 <ChevronLeft size={12} />
                               </button>
                             )}
                             {nextCol && (
-                              <button
-                                onClick={() => moveTask(task.id, nextCol)}
-                                title="Move right"
-                                className="p-1 rounded text-faint hover:text-teal transition-colors"
-                              >
+                              <button onClick={() => moveTask(task.id, nextCol)} title="Move right"
+                                className="p-1 rounded text-faint hover:text-teal transition-colors">
                                 <ChevronRight size={12} />
                               </button>
                             )}
-                            <button
-                              onClick={() => removeTask(task.id)}
-                              title="Delete"
-                              className="p-1 rounded text-faint hover:text-mk-red transition-colors opacity-0 group-hover:opacity-100"
-                            >
+                            <button onClick={() => removeTask(task.id)} title="Delete"
+                              className="p-1 rounded text-faint hover:text-mk-red transition-colors opacity-0 group-hover:opacity-100">
                               <Trash2 size={12} />
                             </button>
                           </div>
@@ -193,7 +174,7 @@ export default function KanbanBoard() {
 
                 {colTasks.length === 0 && (
                   <div className="flex-1 flex items-center justify-center min-h-16 text-faint font-mono text-xs border border-dashed border-border rounded-lg">
-                    drop cards here
+                    empty
                   </div>
                 )}
               </div>
@@ -202,7 +183,7 @@ export default function KanbanBoard() {
         })}
       </div>
 
-      {/* Summary */}
+      {/* Summary bar */}
       <div className="flex items-center gap-3 pt-1 border-t border-border">
         {COLS.map(col => {
           const n = tasks.filter(t => getCol(t) === col.id).length

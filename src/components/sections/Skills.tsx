@@ -47,9 +47,6 @@ export default function Skills() {
                   <h3 className="font-mono text-sm font-bold tracking-wide" style={{ color }}>
                     {cat}
                   </h3>
-                  <span className="ml-auto font-mono text-[10px] text-faint">
-                    {list.length} skills
-                  </span>
                 </div>
 
                 {/* Tags */}

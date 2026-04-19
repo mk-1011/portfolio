@@ -84,21 +84,24 @@ export default function ChessGame() {
     return executeMove(sourceSquare, targetSquare)
   }
 
-  function onSquareClick(square: string) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  function onSquareClick(sq: any) {
+    // react-chessboard v5 may pass string or object — handle both
+    const square: string = typeof sq === "string" ? sq : (sq?.square ?? "")
+    if (!square) return
+
     if (thinking || status !== "ongoing") return
     if (game.turn() !== playerColor) return
 
-    // If clicking on an already-selected square, deselect
     if (selected === square) { clearSelection(); return }
 
-    // If a valid move target is already highlighted, execute it
     if (selected && moveSquares[square]) {
       executeMove(selected, square)
       return
     }
 
-    // Try to select this square
-    const moves = game.moves({ square: square as Parameters<typeof game.moves>[0] extends { square?: infer S } ? S : never, verbose: true })
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const moves = game.moves({ square: square as any, verbose: true })
     if (moves.length > 0) {
       setSelected(square)
       const highlights: Record<string, React.CSSProperties> = {}
@@ -148,7 +151,6 @@ export default function ChessGame() {
             options={{
               position: game.fen(),
               onPieceDrop: onDrop,
-              // @ts-expect-error v5 options type
               onSquareClick,
               boardOrientation: orientation,
               darkSquareStyle:  { backgroundColor: "#1a1a35" },
