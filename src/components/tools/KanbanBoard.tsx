@@ -20,7 +20,7 @@ export default function KanbanBoard() {
   const [tasks,    setTasks]   = useState<KTask[]>([])
   const [newText,  setNewText] = useState("")
   const [newPri,   setNewPri]  = useState<Priority>("medium")
-  const loadedRef              = useRef(false)
+  const initRef = useRef(true)
 
   // Load once on mount
   useEffect(() => {
@@ -31,12 +31,11 @@ export default function KanbanBoard() {
         setTasks(parsed.map(t => ({ ...t, column: t.column ?? (t.done ? "done" : "todo") })))
       }
     } catch {}
-    loadedRef.current = true
   }, [])
 
-  // Save only after initial load (prevents wiping data on mount)
+  // Save — skip the very first invocation (tasks = [] before load re-renders)
   useEffect(() => {
-    if (!loadedRef.current) return
+    if (initRef.current) { initRef.current = false; return }
     localStorage.setItem(LSKEY, JSON.stringify(tasks))
   }, [tasks])
 

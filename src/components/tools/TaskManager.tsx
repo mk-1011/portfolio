@@ -33,7 +33,7 @@ export default function TaskManager() {
   const [dueDate,  setDueDate]  = useState("")
   const [filter,   setFilter]   = useState<Filter>("all")
   const [showDate, setShowDate] = useState(false)
-  const loadedRef               = useRef(false)
+  const initRef = useRef(true)
 
   // Load once on mount
   useEffect(() => {
@@ -41,12 +41,11 @@ export default function TaskManager() {
       const saved = localStorage.getItem(LS_KEY)
       if (saved) setTasks(JSON.parse(saved))
     } catch {}
-    loadedRef.current = true
   }, [])
 
-  // Save only after initial load
+  // Save — skip the very first invocation (tasks = [] before load re-renders)
   useEffect(() => {
-    if (!loadedRef.current) return
+    if (initRef.current) { initRef.current = false; return }
     localStorage.setItem(LS_KEY, JSON.stringify(tasks))
   }, [tasks])
 

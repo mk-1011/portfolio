@@ -1,5 +1,5 @@
 "use client"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { ChevronLeft, ChevronRight, X } from "lucide-react"
 import { type Task, PRIORITY_CONFIG, LS_KEY as TASKS_KEY } from "./TaskManager"
@@ -23,29 +23,17 @@ export default function MiniCalendar() {
   const [tasks,     setTasks]     = useState<Task[]>([])
   const [selected,  setSelected]  = useState<string | null>(null)
   const [noteInput, setNoteInput] = useState("")
+  const notesInitRef              = useRef(true)
 
+  // Load notes + tasks on mount
   useEffect(() => {
-    try {
-      const n = localStorage.getItem(NOTES_KEY)
-      if (n) setNotes(JSON.parse(n))
-    } catch {}
+    try { const n = localStorage.getItem(NOTES_KEY); if (n) setNotes(JSON.parse(n)) } catch {}
+    try { const t = localStorage.getItem(TASKS_KEY); if (t) setTasks(JSON.parse(t)) } catch {}
   }, [])
 
-  // Sync tasks for due-date dots — re-read whenever calendar mounts
+  // Save notes — skip first invocation (notes = {} before load re-renders)
   useEffect(() => {
-    const load = () => {
-      try {
-        const t = localStorage.getItem(TASKS_KEY)
-        if (t) setTasks(JSON.parse(t))
-      } catch {}
-    }
-    load()
-    // Listen for storage changes from other tabs/panels
-    window.addEventListener("storage", load)
-    return () => window.removeEventListener("storage", load)
-  }, [])
-
-  useEffect(() => {
+    if (notesInitRef.current) { notesInitRef.current = false; return }
     localStorage.setItem(NOTES_KEY, JSON.stringify(notes))
   }, [notes])
 
