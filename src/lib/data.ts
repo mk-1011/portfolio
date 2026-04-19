@@ -229,15 +229,6 @@ export const interests = {
       "Team: Ferrari 🐴",
     ],
   },
-  cars: {
-    title: "Cars",
-    emoji: "🚗",
-    accent: "#f97316",
-    tagline: "Engineering as art",
-    description:
-      "Cars aren't just transport — they're a fusion of mechanical engineering, aerodynamics, and design philosophy. I'm drawn to the story every vehicle tells: the precision of a Porsche, the soul of an old-school muscle car, the statement of a Lambo.",
-    favorites: ["Porsche 911 GT3", "Ferrari SF90", "Lamborghini Huracán", "Toyota Supra MK4"],
-  },
   pets: {
     title: "Pets & Animals",
     emoji: "🐾",

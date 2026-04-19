@@ -2,13 +2,13 @@
 import { motion } from "framer-motion"
 import dynamic from "next/dynamic"
 import Link from "next/link"
-import { ArrowDown, Download } from "lucide-react"
+import { Download } from "lucide-react"
 import MorseCode from "@/components/ui/MorseCode"
 import AsciiArt from "@/components/ui/AsciiArt"
 import TerminalText from "@/components/ui/TerminalText"
 import { personal } from "@/lib/data"
 
-const NeuralGraph = dynamic(() => import("@/components/ui/NeuralGraph"), { ssr: false })
+const FloatingGlyphs = dynamic(() => import("@/components/ui/FloatingGlyphs"), { ssr: false })
 
 const LETTER_VARIANTS = {
   hidden: { opacity: 0, y: 60, rotateX: -90 },
@@ -59,9 +59,9 @@ function AnimatedName({ name }: { name: string }) {
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden pt-16">
-      {/* 3D background */}
-      <NeuralGraph />
+    <section className="relative min-h-screen flex items-center overflow-hidden pt-20">
+      {/* Interactive floating tech words */}
+      <FloatingGlyphs className="z-0" />
 
       {/* Radial gradient center glow */}
       <div
@@ -153,21 +153,6 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Scroll hint */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.5, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-faint"
-      >
-        <span className="font-mono text-xs tracking-widest">SCROLL</span>
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-        >
-          <ArrowDown size={16} />
-        </motion.div>
-      </motion.div>
     </section>
   )
 }

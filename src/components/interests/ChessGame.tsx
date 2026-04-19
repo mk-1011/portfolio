@@ -143,18 +143,18 @@ export default function ChessGame() {
         </div>
 
         {/* Controls */}
-        <div className="flex gap-2">
+        <div className="flex flex-col gap-2">
           <button
             onClick={resetGame}
-            className="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg border border-border text-muted hover:text-teal hover:border-teal/40 font-mono text-xs transition-all"
+            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg border border-border text-muted hover:text-teal hover:border-teal/40 font-mono text-xs transition-all"
           >
             <RotateCcw size={13} /> New Game
           </button>
           <button
             onClick={() => setOrientation(o => o === "white" ? "black" : "white")}
-            className="flex-1 py-2 rounded-lg border border-border text-muted hover:text-teal hover:border-teal/40 font-mono text-xs transition-all"
+            className="w-full py-2.5 rounded-lg border border-border text-muted hover:text-mk-purple hover:border-mk-purple/40 font-mono text-xs transition-all"
           >
-            Flip Board
+            ⇅ Flip Board
           </button>
         </div>
 

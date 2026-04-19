@@ -3,19 +3,24 @@ import { useEffect, useRef, useState } from "react"
 import { GLITCH_CHARS } from "@/lib/utils"
 
 const PORTRAIT = [
-  "  ╔══════════════════╗  ",
-  "  ║ ░░░░░░░░░░░░░░░ ║  ",
-  "  ║ ░  ▓▓▓▓▓▓▓▓  ░ ║  ",
-  "  ║ ░ ▓          ▓ ░ ║  ",
-  "  ║ ░ ▓  ◈    ◈  ▓ ░ ║  ",
-  "  ║ ░ ▓    ──    ▓ ░ ║  ",
-  "  ║ ░ ▓  ╌╌╌╌╌  ▓ ░ ║  ",
-  "  ║ ░  ▓▓▓▓▓▓▓▓  ░ ║  ",
-  "  ║ ░░▓▓▓▓▓▓▓▓▓▓░░ ║  ",
-  "  ║ ░░▓▓▓▓▓▓▓▓▓▓░░ ║  ",
-  "  ╚══════════════════╝  ",
-  "   [ MANASA  KALLAM ]   ",
-  "   > CS ∙ AI ∙ UF 27   ",
+  "  ╭──────────────────────────╮  ",
+  "  │  ╭────────────────────╮  │  ",
+  "  │  │  ╭──────────────╮  │  │  ",
+  "  │  │  │  ★  ★  ★  ★  │  │  │  ",
+  "  │  │  │              │  │  │  ",
+  "  │  │  │  ◕        ◕  │  │  │  ",
+  "  │  │  │      ω       │  │  │  ",
+  "  │  │  │   \\  ◡◡  /   │  │  │  ",
+  "  │  │  │  ╰────────╯  │  │  │  ",
+  "  │  │  ╰──────────────╯  │  │  ",
+  "  │  │   ╱╱╱╱╱╱╱╱╱╱╱╱   │  │  ",
+  "  │  │  ╱  M . K  ✿  ╲  │  │  ",
+  "  │  │  ╲ ╱╲╱╲╱╲╱╲╱╲╱   │  │  ",
+  "  │  ╰────────────────────╯  │  ",
+  "  │  ≺ CS · AI · UF 2027 ≻  │  ",
+  "  │  ≺  Python · Neo4j · ♟  ≻  │  ",
+  "  ╰──────────────────────────╯  ",
+  "  ✦  hello world! ( ＾◡＾)っ  ✦  ",
 ]
 
 export default function AsciiArt({ className = "" }: { className?: string }) {
@@ -102,17 +107,26 @@ export default function AsciiArt({ className = "" }: { className?: string }) {
         />
       </div>
       <pre
-        className={`ascii-art text-teal/80 text-xs sm:text-sm leading-relaxed select-none`}
-        style={{ textShadow: "0 0 8px var(--color-teal-glow)" }}
+        className="ascii-art leading-snug select-none text-[11px] sm:text-sm md:text-base"
+        style={{ textShadow: "0 0 10px rgba(0,217,187,0.35)" }}
       >
-        {lines.map((line, i) => (
-          <div
-            key={i}
-            className={i === PORTRAIT.length - 1 || i === PORTRAIT.length - 2 ? "text-teal" : ""}
-          >
-            {line}
-          </div>
-        ))}
+        {lines.map((line, i) => {
+          const isBottom  = i >= PORTRAIT.length - 2
+          const isFace    = i >= 4 && i <= 8
+          const isStar    = i === 3
+          const color = isBottom
+            ? "#00fff0"
+            : isStar
+            ? "#f59e0b"
+            : isFace
+            ? "#00d9bb"
+            : "rgba(0,217,187,0.65)"
+          return (
+            <div key={i} style={{ color, transition: "color 0.1s" }}>
+              {line}
+            </div>
+          )
+        })}
       </pre>
     </div>
   )

@@ -22,29 +22,41 @@ export default function Navbar() {
   const pathname = usePathname()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
+    const onScroll = () => setScrolled(window.scrollY > 20)
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
   return (
     <>
-      <motion.header
-        initial={{ y: -60, opacity: 0 }}
+      {/* Floating pill navbar */}
+      <motion.div
+        initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? "glass border-b border-border" : "bg-transparent"
-        }`}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-4xl px-1"
       >
-        <nav className="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between">
+        <nav
+          className="flex items-center justify-between px-5 h-14 rounded-2xl transition-all duration-500"
+          style={{
+            background: "rgba(7, 7, 15, 0.82)",
+            backdropFilter: "blur(20px)",
+            WebkitBackdropFilter: "blur(20px)",
+            border: scrolled
+              ? "1px solid rgba(0,217,187,0.25)"
+              : "1px solid rgba(255,255,255,0.06)",
+            boxShadow: scrolled
+              ? "0 0 30px rgba(0,217,187,0.08), 0 8px 32px rgba(0,0,0,0.4)"
+              : "0 8px 32px rgba(0,0,0,0.3)",
+          }}
+        >
           {/* Logo */}
-          <Link href="/" className="font-display font-bold text-xl group">
+          <Link href="/" className="font-display font-bold text-lg shrink-0">
             <span className="text-teal glow-teal">{personal.initials}</span>
           </Link>
 
           {/* Desktop links */}
-          <ul className="hidden md:flex items-center gap-1">
+          <ul className="hidden md:flex items-center gap-0.5">
             {NAV_LINKS.map(({ label, href }) => {
               const isHashLink = href.includes("#")
               const active = !isHashLink && (href === pathname || (href !== "/" && pathname.startsWith(href)))
@@ -52,18 +64,19 @@ export default function Navbar() {
                 <li key={label}>
                   <Link
                     href={href}
-                    className={`px-3 py-1.5 rounded-md text-sm font-mono transition-all duration-200 relative group ${
+                    className={`relative px-3 py-1.5 rounded-lg text-[13px] font-mono transition-all duration-200 inline-block ${
                       active ? "text-teal" : "text-muted hover:text-text"
                     }`}
                   >
-                    <span className="opacity-40 text-teal text-[10px] mr-0.5">//</span>
-                    {label}
                     {active && (
                       <motion.span
-                        layoutId="nav-indicator"
-                        className="absolute inset-0 bg-teal-glow rounded-md border border-teal/20"
+                        layoutId="nav-pill"
+                        className="absolute inset-0 rounded-lg"
+                        style={{ background: "rgba(0,217,187,0.1)", border: "1px solid rgba(0,217,187,0.2)" }}
+                        transition={{ type: "spring", stiffness: 300, damping: 30 }}
                       />
                     )}
+                    <span className="relative z-10">{label}</span>
                   </Link>
                 </li>
               )
@@ -75,55 +88,80 @@ export default function Navbar() {
             href="/ManasaKallam.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center gap-2 px-4 py-1.5 rounded-md border border-teal text-teal text-sm font-mono hover:bg-teal-glow transition-all duration-200 hover:shadow-[0_0_16px_var(--color-teal-glow)]"
+            className="hidden md:inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-[13px] font-mono font-medium shrink-0 transition-all duration-200"
+            style={{
+              color: "var(--color-teal)",
+              border: "1px solid rgba(0,217,187,0.35)",
+              background: "transparent",
+            }}
+            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(0,217,187,0.1)" }}
+            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "transparent" }}
           >
-            Resume
+            Resume ↗
           </a>
 
           {/* Mobile hamburger */}
           <button
-            className="md:hidden text-muted hover:text-text p-1"
+            className="md:hidden text-muted hover:text-teal p-1 transition-colors"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
           >
-            {open ? <X size={20} /> : <Menu size={20} />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={open ? "x" : "menu"}
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: 0.15 }}
+                className="block"
+              >
+                {open ? <X size={20} /> : <Menu size={20} />}
+              </motion.span>
+            </AnimatePresence>
           </button>
         </nav>
-      </motion.header>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="fixed top-16 inset-x-0 z-40 glass border-b border-border px-6 py-4 flex flex-col gap-2 md:hidden"
-          >
-            {NAV_LINKS.map(({ label, href }) => (
-              <Link
-                key={label}
-                href={href}
-                className="py-2 text-sm font-mono text-muted hover:text-teal transition-colors"
-                onClick={() => setOpen(false)}
-              >
-                <span className="text-teal/40 mr-2">//</span>
-                {label}
-              </Link>
-            ))}
-            <a
-              href="/ManasaKallam.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 py-2 text-sm font-mono text-teal border border-teal/30 rounded-md text-center"
-              onClick={() => setOpen(false)}
+        {/* Mobile menu — drops below the pill */}
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              initial={{ opacity: 0, y: -8, scaleY: 0.95 }}
+              animate={{ opacity: 1, y: 0, scaleY: 1 }}
+              exit={{ opacity: 0, y: -8, scaleY: 0.95 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-2 rounded-2xl overflow-hidden"
+              style={{
+                background: "rgba(7,7,15,0.95)",
+                backdropFilter: "blur(20px)",
+                border: "1px solid rgba(0,217,187,0.15)",
+              }}
             >
-              Resume
-            </a>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <div className="px-4 py-3 flex flex-col gap-1">
+                {NAV_LINKS.map(({ label, href }) => (
+                  <Link
+                    key={label}
+                    href={href}
+                    className="py-2 px-3 rounded-lg text-sm font-mono text-muted hover:text-teal hover:bg-teal-glow transition-all"
+                    onClick={() => setOpen(false)}
+                  >
+                    <span className="text-teal/40 mr-2 text-xs">//</span>
+                    {label}
+                  </Link>
+                ))}
+                <a
+                  href="/ManasaKallam.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 py-2 text-sm font-mono text-teal border border-teal/30 rounded-lg text-center"
+                  onClick={() => setOpen(false)}
+                >
+                  Resume ↗
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
     </>
   )
 }

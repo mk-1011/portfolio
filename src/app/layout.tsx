@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Space_Grotesk, JetBrains_Mono, Inter } from "next/font/google"
 import "./globals.css"
 import CursorTrail from "@/components/ui/CursorTrail"
+import ScrollToHash from "@/components/ui/ScrollToHash"
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="min-h-screen overflow-x-hidden bg-bg text-text font-body">
         <CursorTrail />
+        <ScrollToHash />
         {children}
       </body>
     </html>

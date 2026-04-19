@@ -35,15 +35,16 @@ export default function Experience() {
                 >
                   {/* Node */}
                   <div
-                    className="absolute left-2 sm:left-4 top-5 w-5 h-5 rounded-full border-2 flex items-center justify-center"
+                    className="absolute left-2 sm:left-4 top-5 w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all duration-300"
                     style={{
                       borderColor: exp.color,
-                      background: exp.current ? exp.color : "var(--color-surface)",
-                      boxShadow: exp.current ? `0 0 12px ${exp.color}` : "none",
+                      background: isOpen ? exp.color : "var(--color-surface)",
+                      boxShadow: isOpen ? `0 0 16px ${exp.color}` : "none",
                     }}
                   >
-                    {exp.current && (
+                    {isOpen && (
                       <motion.div
+                        initial={{ scale: 0 }}
                         animate={{ scale: [1, 1.6, 1], opacity: [0.8, 0, 0.8] }}
                         transition={{ repeat: Infinity, duration: 2 }}
                         className="w-full h-full rounded-full"

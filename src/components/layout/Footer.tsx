@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex flex-col items-center md:items-start gap-1">
           <span className="font-display font-bold text-lg">
-            <span className="text-teal">{personal.initials}</span>.dev
+            <span className="text-teal glow-teal">{personal.initials}</span>
           </span>
           <span className="font-mono text-[10px] text-faint tracking-widest">
             {toMorse(personal.name.split(" ")[0])}
