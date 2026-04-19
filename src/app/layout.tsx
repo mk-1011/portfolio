@@ -3,6 +3,7 @@ import { Space_Grotesk, JetBrains_Mono, Inter } from "next/font/google"
 import "./globals.css"
 import CursorTrail from "@/components/ui/CursorTrail"
 import ScrollToHash from "@/components/ui/ScrollToHash"
+import InteractiveBackground from "@/components/ui/InteractiveBackground"
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -23,6 +24,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
+  icons: { icon: "/favicon.svg" },
   title: "Manasa Kallam — CS Engineer & AI Builder",
   description:
     "Portfolio of Manasa Kallam — Graduate CS student at UF specializing in backend systems, agentic AI, and graph intelligence.",
@@ -41,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${inter.variable}`}
     >
       <body className="min-h-screen overflow-x-hidden bg-bg text-text font-body">
+        <InteractiveBackground />
         <CursorTrail />
         <ScrollToHash />
         {children}

@@ -103,13 +103,16 @@ body {
   overflow-x: hidden;
 }
 
-/* Subtle dot-grid background */
+/* Dot-grid + subtle grid lines background */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: radial-gradient(circle, #1a1a3555 1px, transparent 1px);
-  background-size: 32px 32px;
+  background-image:
+    linear-gradient(rgba(0,217,187,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,217,187,0.03) 1px, transparent 1px),
+    radial-gradient(circle, #1e1e4055 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 32px 32px;
   pointer-events: none;
   z-index: 0;
 }

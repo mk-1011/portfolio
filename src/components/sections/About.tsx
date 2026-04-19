@@ -83,11 +83,10 @@ export default function About() {
           {/* Stats + Education */}
           <div className="space-y-8">
             {/* Stats grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-6 p-6 rounded-xl border border-border bg-surface/60 glass">
+            <div className="grid grid-cols-3 gap-6 p-6 rounded-xl border border-border bg-surface/60 glass">
               <Counter to={3} label="Years Building" suffix="+" />
               <Counter to={4} label="Projects Shipped" />
               <Counter to={6} label="Tech Stacks" suffix="+" />
-              <Counter to={834} label="CGPA (×100)" suffix="" />
             </div>
 
             {/* Education */}

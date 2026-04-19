@@ -3,24 +3,19 @@ import { useEffect, useRef, useState } from "react"
 import { GLITCH_CHARS } from "@/lib/utils"
 
 const PORTRAIT = [
-  "  ╭──────────────────────────╮  ",
-  "  │  ╭────────────────────╮  │  ",
-  "  │  │  ╭──────────────╮  │  │  ",
-  "  │  │  │  ★  ★  ★  ★  │  │  │  ",
-  "  │  │  │              │  │  │  ",
-  "  │  │  │  ◕        ◕  │  │  │  ",
-  "  │  │  │      ω       │  │  │  ",
-  "  │  │  │   \\  ◡◡  /   │  │  │  ",
-  "  │  │  │  ╰────────╯  │  │  │  ",
-  "  │  │  ╰──────────────╯  │  │  ",
-  "  │  │   ╱╱╱╱╱╱╱╱╱╱╱╱   │  │  ",
-  "  │  │  ╱  M . K  ✿  ╲  │  │  ",
-  "  │  │  ╲ ╱╲╱╲╱╲╱╲╱╲╱   │  │  ",
-  "  │  ╰────────────────────╯  │  ",
-  "  │  ≺ CS · AI · UF 2027 ≻  │  ",
-  "  │  ≺  Python · Neo4j · ♟  ≻  │  ",
-  "  ╰──────────────────────────╯  ",
-  "  ✦  hello world! ( ＾◡＾)っ  ✦  ",
+  "  ╔══════════════════╗  ",
+  "  ║ ░░░░░░░░░░░░░░░ ║  ",
+  "  ║ ░  ▓▓▓▓▓▓▓▓  ░ ║  ",
+  "  ║ ░ ▓          ▓ ░ ║  ",
+  "  ║ ░ ▓  ◈    ◈  ▓ ░ ║  ",
+  "  ║ ░ ▓    ──    ▓ ░ ║  ",
+  "  ║ ░ ▓  ╌╌╌╌╌  ▓ ░ ║  ",
+  "  ║ ░  ▓▓▓▓▓▓▓▓  ░ ║  ",
+  "  ║ ░░▓▓▓▓▓▓▓▓▓▓░░ ║  ",
+  "  ║ ░░▓▓▓▓▓▓▓▓▓▓░░ ║  ",
+  "  ╚══════════════════╝  ",
+  "   [ MANASA  KALLAM ]   ",
+  "   > CS ∙ AI ∙ UF 27   ",
 ]
 
 export default function AsciiArt({ className = "" }: { className?: string }) {
@@ -111,13 +106,10 @@ export default function AsciiArt({ className = "" }: { className?: string }) {
         style={{ textShadow: "0 0 10px rgba(0,217,187,0.35)" }}
       >
         {lines.map((line, i) => {
-          const isBottom  = i >= PORTRAIT.length - 2
-          const isFace    = i >= 4 && i <= 8
-          const isStar    = i === 3
+          const isBottom = i >= PORTRAIT.length - 2
+          const isFace   = i >= 4 && i <= 7
           const color = isBottom
             ? "#00fff0"
-            : isStar
-            ? "#f59e0b"
             : isFace
             ? "#00d9bb"
             : "rgba(0,217,187,0.65)"

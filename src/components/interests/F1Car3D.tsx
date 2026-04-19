@@ -11,7 +11,7 @@ function F1Car() {
   useFrame((_, delta) => {
     groupRef.current.rotation.y += delta * 0.4
     if (wheelsRef.current) {
-      wheelsRef.current.children.forEach((w) => { w.rotation.x += delta * 5 })
+      wheelsRef.current.children.forEach((w) => { w.rotation.z += delta * 5 })
     }
   })
 

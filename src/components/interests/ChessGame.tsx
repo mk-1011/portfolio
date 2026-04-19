@@ -9,55 +9,109 @@ type GameResult = "ongoing" | "checkmate" | "draw" | "stalemate"
 
 function getGameResult(game: Chess): GameResult {
   if (game.isCheckmate()) return "checkmate"
-  if (game.isDraw()) return "draw"
+  if (game.isDraw())      return "draw"
   if (game.isStalemate()) return "stalemate"
   return "ongoing"
 }
 
 export default function ChessGame() {
-  const [game, setGame] = useState(new Chess())
-  const [status, setStatus] = useState<GameResult>("ongoing")
-  const [lastMove, setLastMove] = useState<{ from: string; to: string } | null>(null)
-  const [thinking, setThinking] = useState(false)
+  const [game,        setGame]        = useState(new Chess())
+  const [status,      setStatus]      = useState<GameResult>("ongoing")
+  const [lastMove,    setLastMove]    = useState<{ from: string; to: string } | null>(null)
+  const [thinking,    setThinking]    = useState(false)
   const [orientation, setOrientation] = useState<"white" | "black">("white")
   const [moveHistory, setMoveHistory] = useState<string[]>([])
+  const [selected,    setSelected]    = useState<string | null>(null)
+  const [moveSquares, setMoveSquares] = useState<Record<string, React.CSSProperties>>({})
+
+  const playerColor = orientation === "white" ? "w" : "b"
 
   const makeAIMove = useCallback((g: Chess) => {
     if (g.isGameOver()) return
     setThinking(true)
     setTimeout(() => {
       const moves = g.moves({ verbose: true })
-      if (moves.length === 0) return
-      // Prefer captures and checks
+      if (moves.length === 0) { setThinking(false); return }
       const priority = moves.filter(m => m.flags.includes("c") || m.flags.includes("k"))
-      const chosen = priority.length > 0 && Math.random() > 0.4
+      const chosen   = priority.length > 0 && Math.random() > 0.4
         ? priority[Math.floor(Math.random() * priority.length)]
         : moves[Math.floor(Math.random() * moves.length)]
-      const newGame = new Chess(g.fen())
-      newGame.move(chosen)
+      const ng = new Chess(g.fen())
+      ng.move(chosen)
       setLastMove({ from: chosen.from, to: chosen.to })
       setMoveHistory(prev => [...prev, chosen.san])
-      setGame(newGame)
-      setStatus(getGameResult(newGame))
+      setGame(ng)
+      setStatus(getGameResult(ng))
       setThinking(false)
-    }, 500)
+    }, 480)
   }, [])
 
-  function onDrop({ sourceSquare, targetSquare }: { piece: unknown; sourceSquare: string; targetSquare: string | null }): boolean {
-    if (thinking || status !== "ongoing" || !targetSquare) return false
+  // When player flips, trigger AI if it's now AI's turn
+  useEffect(() => {
+    if (status !== "ongoing" || thinking) return
+    const aiColor = playerColor === "w" ? "b" : "w"
+    if (game.turn() === aiColor) makeAIMove(game)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [orientation])
+
+  function clearSelection() {
+    setSelected(null)
+    setMoveSquares({})
+  }
+
+  function executeMove(from: string, to: string): boolean {
+    if (thinking || status !== "ongoing") return false
+    if (game.turn() !== playerColor) return false
     try {
-      const newGame = new Chess(game.fen())
-      const move = newGame.move({ from: sourceSquare, to: targetSquare, promotion: "q" })
+      const ng   = new Chess(game.fen())
+      const move = ng.move({ from, to, promotion: "q" })
       if (!move) return false
+      clearSelection()
       setLastMove({ from: move.from, to: move.to })
       setMoveHistory(prev => [...prev, move.san])
-      setGame(newGame)
-      const result = getGameResult(newGame)
+      setGame(ng)
+      const result = getGameResult(ng)
       setStatus(result)
-      if (result === "ongoing") makeAIMove(newGame)
+      if (result === "ongoing") makeAIMove(ng)
       return true
     } catch {
       return false
+    }
+  }
+
+  function onDrop({ sourceSquare, targetSquare }: { piece: unknown; sourceSquare: string; targetSquare: string | null }): boolean {
+    if (!targetSquare) return false
+    return executeMove(sourceSquare, targetSquare)
+  }
+
+  function onSquareClick(square: string) {
+    if (thinking || status !== "ongoing") return
+    if (game.turn() !== playerColor) return
+
+    // If clicking on an already-selected square, deselect
+    if (selected === square) { clearSelection(); return }
+
+    // If a valid move target is already highlighted, execute it
+    if (selected && moveSquares[square]) {
+      executeMove(selected, square)
+      return
+    }
+
+    // Try to select this square
+    const moves = game.moves({ square: square as Parameters<typeof game.moves>[0] extends { square?: infer S } ? S : never, verbose: true })
+    if (moves.length > 0) {
+      setSelected(square)
+      const highlights: Record<string, React.CSSProperties> = {}
+      highlights[square] = { backgroundColor: "rgba(0,217,187,0.35)" }
+      moves.forEach(m => {
+        highlights[m.to] = {
+          background: "radial-gradient(circle, rgba(0,217,187,0.45) 30%, transparent 70%)",
+          borderRadius: "50%",
+        }
+      })
+      setMoveSquares(highlights)
+    } else {
+      clearSelection()
     }
   }
 
@@ -67,10 +121,20 @@ export default function ChessGame() {
     setLastMove(null)
     setMoveHistory([])
     setThinking(false)
+    clearSelection()
   }
 
-  const turn = game.turn() === "w" ? "White" : "Black"
+  const turn    = game.turn() === "w" ? "White" : "Black"
   const isCheck = game.inCheck()
+
+  // Build square styles: last move + selected highlights
+  const squareStyles: Record<string, React.CSSProperties> = {
+    ...(lastMove ? {
+      [lastMove.from]: { backgroundColor: "rgba(0,217,187,0.18)" },
+      [lastMove.to]:   { backgroundColor: "rgba(0,217,187,0.32)" },
+    } : {}),
+    ...moveSquares,
+  }
 
   return (
     <div className="flex flex-col lg:flex-row gap-8 items-start justify-center">
@@ -84,16 +148,13 @@ export default function ChessGame() {
             options={{
               position: game.fen(),
               onPieceDrop: onDrop,
+              // @ts-expect-error v5 options type
+              onSquareClick,
               boardOrientation: orientation,
-              darkSquareStyle: { backgroundColor: "#1a1a35" },
+              darkSquareStyle:  { backgroundColor: "#1a1a35" },
               lightSquareStyle: { backgroundColor: "#252550" },
-              boardStyle: { borderRadius: "8px" },
-              squareStyles: lastMove
-                ? {
-                    [lastMove.from]: { backgroundColor: "rgba(0,217,187,0.25)" },
-                    [lastMove.to]:   { backgroundColor: "rgba(0,217,187,0.40)" },
-                  }
-                : {},
+              boardStyle:       { borderRadius: "8px" },
+              squareStyles,
             }}
           />
         </div>
@@ -114,7 +175,7 @@ export default function ChessGame() {
         {/* Status */}
         <div className="p-4 rounded-xl border border-border bg-surface space-y-2">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-xs text-faint uppercase tracking-wider">Game Status</span>
+            <span className="font-mono text-xs text-faint uppercase tracking-wider">Status</span>
             <AnimatePresence>
               {isCheck && status === "ongoing" && (
                 <motion.span
@@ -129,17 +190,19 @@ export default function ChessGame() {
           {status === "ongoing" && (
             <p className="font-mono text-sm text-text">
               <span className="text-teal">{turn}</span> to move
+              {game.turn() !== playerColor && <span className="text-faint ml-1">(AI)</span>}
             </p>
           )}
           {status !== "ongoing" && (
-            <div className="space-y-1">
-              <p className="font-mono text-sm text-mk-amber font-bold">
-                {status === "checkmate" && `Checkmate! ${turn === "White" ? "Black" : "White"} wins`}
-                {status === "draw" && "Draw!"}
-                {status === "stalemate" && "Stalemate!"}
-              </p>
-            </div>
+            <p className="font-mono text-sm text-mk-amber font-bold">
+              {status === "checkmate" && `${turn === "White" ? "Black" : "White"} wins!`}
+              {status === "draw"      && "Draw!"}
+              {status === "stalemate" && "Stalemate!"}
+            </p>
           )}
+          <p className="font-mono text-[10px] text-faint">
+            You play as <span className="capitalize" style={{ color: orientation === "white" ? "#f0ede8" : "#1a1a1a", textShadow: orientation === "white" ? "0 0 6px #ffffffaa" : "none", background: orientation === "white" ? "transparent" : "#e2e8f0", padding: orientation === "white" ? "0" : "0 3px", borderRadius: "2px" }}>{orientation}</span>
+          </p>
         </div>
 
         {/* Controls */}
@@ -151,7 +214,7 @@ export default function ChessGame() {
             <RotateCcw size={13} /> New Game
           </button>
           <button
-            onClick={() => setOrientation(o => o === "white" ? "black" : "white")}
+            onClick={() => { clearSelection(); setOrientation(o => o === "white" ? "black" : "white") }}
             className="w-full py-2.5 rounded-lg border border-border text-muted hover:text-mk-purple hover:border-mk-purple/40 font-mono text-xs transition-all"
           >
             ⇅ Flip Board
@@ -159,8 +222,10 @@ export default function ChessGame() {
         </div>
 
         <div className="p-3 rounded-xl border border-border bg-surface">
-          <p className="font-mono text-[10px] text-faint uppercase tracking-wider mb-2">vs Random AI</p>
-          <p className="font-mono text-xs text-muted">You play as White. AI plays with slight preference for captures.</p>
+          <p className="font-mono text-[10px] text-faint uppercase tracking-wider mb-2">How to play</p>
+          <p className="font-mono text-xs text-muted leading-relaxed">
+            Drag pieces or click to select then click to move. Highlighted dots show valid moves.
+          </p>
         </div>
 
         {/* Move history */}
@@ -170,7 +235,7 @@ export default function ChessGame() {
             <div className="grid grid-cols-2 gap-x-4 gap-y-1">
               {moveHistory.map((move, i) => (
                 <span key={i} className="font-mono text-xs text-muted">
-                  {i % 2 === 0 && <span className="text-faint mr-1">{Math.floor(i/2)+1}.</span>}
+                  {i % 2 === 0 && <span className="text-faint mr-1">{Math.floor(i / 2) + 1}.</span>}
                   {move}
                 </span>
               ))}

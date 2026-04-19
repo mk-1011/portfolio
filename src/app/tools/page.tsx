@@ -1,14 +1,15 @@
 "use client"
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Timer, CheckSquare, CalendarDays } from "lucide-react"
+import { Timer, CheckSquare, CalendarDays, LayoutDashboard } from "lucide-react"
 import Navbar from "@/components/layout/Navbar"
 import Footer from "@/components/layout/Footer"
 import Pomodoro from "@/components/tools/Pomodoro"
 import TaskManager from "@/components/tools/TaskManager"
 import MiniCalendar from "@/components/tools/MiniCalendar"
+import KanbanBoard from "@/components/tools/KanbanBoard"
 
-type Tool = "pomodoro" | "tasks" | "calendar"
+type Tool = "pomodoro" | "tasks" | "kanban" | "calendar"
 
 const TOOLS: Record<Tool, { icon: React.ElementType; label: string; desc: string; color: string }> = {
   pomodoro: {
@@ -20,8 +21,14 @@ const TOOLS: Record<Tool, { icon: React.ElementType; label: string; desc: string
   tasks: {
     icon: CheckSquare,
     label: "Tasks",
-    desc: "Priority task manager",
+    desc: "Priority task list",
     color: "#7c3aed",
+  },
+  kanban: {
+    icon: LayoutDashboard,
+    label: "Kanban",
+    desc: "Visual board — shared with tasks",
+    color: "#22d3ee",
   },
   calendar: {
     icon: CalendarDays,
@@ -39,7 +46,7 @@ export default function ToolsPage() {
     <>
       <Navbar />
       <main className="min-h-screen pt-24 pb-16">
-        <div className="max-w-5xl mx-auto px-6">
+        <div className="max-w-6xl mx-auto px-6">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -63,12 +70,13 @@ export default function ToolsPage() {
                 Tools
               </span>
             </h1>
-            <p className="text-muted max-w-lg">
-              A small productivity suite I built for myself. Focus, organize, plan — all in one place.
+            <p className="text-muted max-w-xl">
+              A small productivity suite built for myself. Focus, track, plan — all in one place.
+              Tasks and Kanban share the same list.
             </p>
           </motion.div>
 
-          <div className="grid lg:grid-cols-[260px_1fr] gap-6">
+          <div className="grid lg:grid-cols-[240px_1fr] gap-6">
             {/* Sidebar */}
             <div className="flex lg:flex-col gap-2">
               {(Object.entries(TOOLS) as [Tool, typeof TOOLS[Tool]][]).map(([key, t]) => {
@@ -79,10 +87,10 @@ export default function ToolsPage() {
                     key={key}
                     onClick={() => setActive(key)}
                     whileHover={{ x: 2 }}
-                    className="relative flex items-center gap-4 p-4 rounded-xl border text-left w-full transition-all duration-200"
+                    className="relative flex items-center gap-3 p-3 rounded-xl border text-left w-full transition-all duration-200"
                     style={{
                       borderColor: isActive ? `${t.color}50` : "var(--color-border)",
-                      background: isActive ? `${t.color}10` : "var(--color-surface)",
+                      background:  isActive ? `${t.color}10` : "var(--color-surface)",
                     }}
                   >
                     {isActive && (
@@ -94,11 +102,11 @@ export default function ToolsPage() {
                     )}
                     <span style={{ color: t.color }}>
                       {/* @ts-expect-error lucide typing */}
-                      <Icon size={20} />
+                      <Icon size={18} />
                     </span>
                     <div>
                       <p className="font-mono text-sm text-text">{t.label}</p>
-                      <p className="font-mono text-[10px] text-faint mt-0.5">{t.desc}</p>
+                      <p className="font-mono text-[10px] text-faint mt-0.5 hidden sm:block">{t.desc}</p>
                     </div>
                   </motion.button>
                 )
@@ -107,7 +115,7 @@ export default function ToolsPage() {
 
             {/* Main panel */}
             <div
-              className="rounded-2xl border p-8 glass transition-all duration-500"
+              className="rounded-2xl border p-6 sm:p-8 glass transition-all duration-500"
               style={{ borderColor: `${color}30`, background: `${color}05` }}
             >
               <AnimatePresence mode="wait">
@@ -116,17 +124,18 @@ export default function ToolsPage() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] as [number,number,number,number] }}
                 >
-                  <div className="mb-8">
+                  <div className="mb-6">
                     <h2 className="font-display font-bold text-2xl text-text">
                       {TOOLS[active].label}
                     </h2>
                     <p className="font-mono text-sm text-faint mt-1">{TOOLS[active].desc}</p>
                   </div>
-                  {active === "pomodoro"  && <Pomodoro />}
-                  {active === "tasks"     && <TaskManager />}
-                  {active === "calendar"  && <MiniCalendar />}
+                  {active === "pomodoro" && <Pomodoro />}
+                  {active === "tasks"    && <TaskManager />}
+                  {active === "kanban"   && <KanbanBoard />}
+                  {active === "calendar" && <MiniCalendar />}
                 </motion.div>
               </AnimatePresence>
             </div>

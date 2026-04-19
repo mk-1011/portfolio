@@ -105,7 +105,7 @@ export const projects = [
     description:
       "Designed a hybrid quantum-classical optimization model for efficient EV charging infrastructure planning. Implemented a hybrid genetic algorithm using Python and IBM Qiskit, optimizing station placement based on demand density. Validated scalability through simulations, outperforming classical baselines.",
     tags: ["Python", "IBM Qiskit", "Quantum Computing", "Optimization", "Genetic Algorithms"],
-    github: null,
+    github: "https://github.com/Abhi-Muvva/EVCP_HGQA",
     featured: true,
     color: "#00d9bb",
     year: "2024",

@@ -19,7 +19,7 @@ export default function Footer() {
         </div>
 
         <p className="font-mono text-xs text-faint text-center">
-          © {year} {personal.name} — Built with Next.js + Framer Motion + Three.js
+          © {year} {personal.name}
         </p>
 
         <div className="flex items-center gap-4">

@@ -8,7 +8,9 @@ import Footer from "@/components/layout/Footer"
 import { interests } from "@/lib/data"
 
 const ChessGame = dynamic(() => import("@/components/interests/ChessGame"), { ssr: false })
-const F1Car3D = dynamic(() => import("@/components/interests/F1Car3D"), { ssr: false })
+const F1Car3D   = dynamic(() => import("@/components/interests/F1Car3D"),   { ssr: false })
+const Pup3D     = dynamic(() => import("@/components/interests/Pup3D"),     { ssr: false })
+const Tree3D    = dynamic(() => import("@/components/interests/Tree3D"),     { ssr: false })
 
 // ── Anime Characters ──────────────────────────────────────────────
 const ANIME_CHARS = [
@@ -77,76 +79,7 @@ function AnimeCharacters({ accent }: { accent: string }) {
   )
 }
 
-// ── Animated Dog ──────────────────────────────────────────────────
-function AnimatedDog() {
-  return (
-    <div className="relative flex flex-col items-center justify-center h-48 select-none">
-      {/* Dog body */}
-      <motion.div
-        animate={{ y: [0, -10, 0] }}
-        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-        className="relative"
-      >
-        <span className="text-7xl">🐕</span>
-        {/* wagging tail effect via shadow paw */}
-        <motion.span
-          className="absolute -right-3 top-6 text-2xl"
-          animate={{ rotate: [-20, 20, -20] }}
-          transition={{ duration: 0.4, repeat: Infinity, ease: "easeInOut" }}
-        >🐾</motion.span>
-      </motion.div>
 
-      {/* Paw prints trail */}
-      <div className="flex gap-4 mt-4">
-        {[0, 1, 2, 3].map((i) => (
-          <motion.span
-            key={i}
-            className="text-base"
-            animate={{ opacity: [0, 1, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, delay: i * 0.3, ease: "easeInOut" }}
-          >🐾</motion.span>
-        ))}
-      </div>
-
-      <p className="font-mono text-xs text-faint mt-2 italic">always loyal 🤍</p>
-    </div>
-  )
-}
-
-// ── Nature Visual ─────────────────────────────────────────────────
-function NatureVisual({ accent }: { accent: string }) {
-  const emojis = ["🌿", "🌲", "🌄", "⭐", "🌧", "🏔"]
-  return (
-    <div
-      className="relative w-full max-w-xs h-48 rounded-2xl overflow-hidden flex items-center justify-center"
-      style={{ background: `radial-gradient(ellipse at center, ${accent}18, transparent 70%)`, border: `1px solid ${accent}25` }}
-    >
-      {emojis.map((e, i) => (
-        <motion.span
-          key={i}
-          className="absolute text-2xl"
-          style={{
-            left: `${15 + (i * 14)}%`,
-            top: `${20 + (i % 3) * 25}%`,
-          }}
-          animate={{
-            y: [0, -8, 0],
-            opacity: [0.6, 1, 0.6],
-          }}
-          transition={{
-            duration: 2 + i * 0.4,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: i * 0.3,
-          }}
-        >
-          {e}
-        </motion.span>
-      ))}
-      <span className="text-5xl z-10">🌿</span>
-    </div>
-  )
-}
 
 // ── Chess Section (full-width) ────────────────────────────────────
 function ChessSection({ data }: { data: typeof interests.chess }) {
@@ -206,13 +139,9 @@ function InterestSection({
   const even = index % 2 === 0
 
   const renderVisual = () => {
-    if (id === "f1") return (
-      <div className="w-full max-w-md">
-        <F1Car3D />
-      </div>
-    )
-    if (id === "pets") return <AnimatedDog />
-    if (id === "nature") return <NatureVisual accent={data.accent} />
+    if (id === "f1")     return <div className="w-full max-w-md"><F1Car3D /></div>
+    if (id === "pets")   return <Pup3D />
+    if (id === "nature") return <Tree3D />
     return (
       <motion.div
         whileHover={{ scale: 1.02 }}
@@ -281,20 +210,6 @@ function InterestSection({
               </ul>
             )}
 
-            {id === "pets" && (
-              <div className="flex flex-wrap gap-4 pt-2">
-                {(data.animals as string[]).map((a) => (
-                  <motion.span
-                    key={a}
-                    whileHover={{ scale: 1.2 }}
-                    className="text-3xl cursor-default"
-                    title={a.split(" ").slice(1).join(" ")}
-                  >
-                    {a}
-                  </motion.span>
-                ))}
-              </div>
-            )}
 
             {id === "nature" && (
               <div className="flex flex-wrap gap-2 pt-2">
