@@ -2,26 +2,26 @@
 
 @theme {
   /* ── Colors ── */
-  --color-bg:          #07070f;
-  --color-surface:     #0d0d1a;
-  --color-surface-2:   #131324;
-  --color-border:      #1a1a35;
-  --color-border-bright: #252550;
+  --color-bg:          #000000;
+  --color-surface:     #0d0d0d;
+  --color-surface-2:   #161616;
+  --color-border:      #222222;
+  --color-border-bright: #333333;
 
-  --color-teal:        #00d9bb;
-  --color-teal-dim:    #00d9bb99;
-  --color-teal-glow:   #00d9bb26;
-  --color-teal-bright: #00fff0;
+  --color-teal:        #e8e8e8;
+  --color-teal-dim:    #e8e8e899;
+  --color-teal-glow:   #e8e8e812;
+  --color-teal-bright: #ffffff;
 
-  --color-mk-purple:   #7c3aed;
-  --color-mk-amber:    #f59e0b;
-  --color-mk-cyan:     #22d3ee;
-  --color-mk-green:    #22c55e;
-  --color-mk-red:      #ef4444;
+  --color-mk-purple:   #888888;
+  --color-mk-amber:    #b0b0b0;
+  --color-mk-cyan:     #666666;
+  --color-mk-green:    #909090;
+  --color-mk-red:      #d45555;
 
-  --color-text:        #e2e8f0;
-  --color-muted:       #94a3b8;
-  --color-faint:       #475569;
+  --color-text:        #f0f0f0;
+  --color-muted:       #888888;
+  --color-faint:       #484848;
 
   /* ── Fonts ── */
   --font-display:  var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
@@ -109,9 +109,9 @@ body::before {
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(rgba(0,217,187,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,217,187,0.03) 1px, transparent 1px),
-    radial-gradient(circle, #1e1e4055 1px, transparent 1px);
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+    radial-gradient(circle, #2a2a2a55 1px, transparent 1px);
   background-size: 80px 80px, 80px 80px, 32px 32px;
   pointer-events: none;
   z-index: 0;
@@ -131,8 +131,8 @@ body::before {
 
 /* ── Glow utilities ── */
 .glow-teal { text-shadow: 0 0 20px var(--color-teal-dim), 0 0 40px var(--color-teal-glow); }
-.glow-purple { text-shadow: 0 0 20px #7c3aed99, 0 0 40px #7c3aed26; }
-.glow-amber { text-shadow: 0 0 20px #f59e0b99, 0 0 40px #f59e0b26; }
+.glow-purple { text-shadow: 0 0 20px #88888899, 0 0 40px #88888826; }
+.glow-amber { text-shadow: 0 0 20px #b0b0b099, 0 0 40px #b0b0b026; }
 .box-glow-teal { box-shadow: 0 0 20px var(--color-teal-glow), inset 0 0 20px var(--color-teal-glow); }
 
 /* ── Glass morphism ── */
@@ -151,36 +151,27 @@ body::before {
   white-space: pre;
 }
 
-/* ── Custom cursor ── */
+/* ── Custom cursor — minimal dot + lazy ring ── */
 .cursor-dot {
-  width: 8px; height: 8px;
-  background: var(--color-teal);
+  width: 5px; height: 5px;
+  background: #ffffff;
   border-radius: 50%;
   position: fixed;
   pointer-events: none;
   z-index: 9999;
   transform: translate(-50%, -50%);
-  transition: width 0.2s, height 0.2s, background 0.2s;
-  box-shadow: 0 0 10px var(--color-teal-dim);
+  transition: width 0.15s, height 0.15s;
+}
+.cursor-dot.pressed {
+  width: 3px; height: 3px;
 }
 .cursor-ring {
-  width: 32px; height: 32px;
-  border: 1.5px solid var(--color-teal-dim);
+  width: 28px; height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 50%;
   position: fixed;
   pointer-events: none;
   z-index: 9998;
-  transform: translate(-50%, -50%);
-  transition: transform 0.1s ease-out;
-}
-.cursor-trail {
-  width: 4px; height: 4px;
-  background: var(--color-teal);
-  border-radius: 50%;
-  position: fixed;
-  pointer-events: none;
-  z-index: 9997;
-  opacity: 0.4;
   transform: translate(-50%, -50%);
 }
 

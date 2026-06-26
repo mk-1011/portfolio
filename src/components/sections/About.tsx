@@ -85,7 +85,7 @@ export default function About() {
             {/* Stats grid */}
             <div className="grid grid-cols-3 gap-6 p-6 rounded-xl border border-border bg-surface/60 glass">
               <Counter to={3} label="Years Building" suffix="+" />
-              <Counter to={4} label="Projects Shipped" />
+              <Counter to={4} label="Projects" suffix="+"/>
               <Counter to={6} label="Tech Stacks" suffix="+" />
             </div>
 

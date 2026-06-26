@@ -24,7 +24,7 @@ function Tree() {
   const leaf3   = "#22c55e"
 
   return (
-    <group ref={treeRef} position={[0, -0.6, 0]}>
+    <group ref={treeRef} position={[0, -1.0, 0]}>
       {/* Root bumps */}
       {([-0.14, 0.14] as const).map((x, i) => (
         <mesh key={i} position={[x, 0.05, 0]} rotation={[0, 0, x > 0 ? 0.5 : -0.5]}>
@@ -78,15 +78,15 @@ export default function Tree3D() {
   return (
     <div
       className="w-full max-w-xs h-64 rounded-2xl overflow-hidden"
-      style={{ background: "linear-gradient(135deg, #020d07, #041812, #020a05)" }}
+      style={{ background: "linear-gradient(135deg, #080808, #101010, #0c0c0c)" }}
     >
-      <Canvas camera={{ position: [0, 0.8, 3.2], fov: 44 }} shadows>
+      <Canvas camera={{ position: [0, 0.3, 3.5], fov: 44 }} shadows>
         <ambientLight intensity={0.35} />
         <directionalLight position={[4, 8, 4]} intensity={1.4} castShadow color="#d4f5e0" />
         <pointLight position={[-3, 4, 2]} intensity={0.4} color="#4ade80" />
         <Suspense fallback={null}>
           <Tree />
-          <ContactShadows position={[0, -0.6, 0]} opacity={0.4} scale={3.5} blur={2} />
+          <ContactShadows position={[0, -1.0, 0]} opacity={0.4} scale={3.5} blur={2} />
           <Environment preset="forest" />
         </Suspense>
       </Canvas>

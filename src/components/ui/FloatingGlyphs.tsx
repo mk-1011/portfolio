@@ -6,7 +6,12 @@ const WORDS = [
   "React", "Docker", "PyTorch", "LangChain", "PostgreSQL", "Qiskit",
   "TypeScript", "GraphDB", "TensorFlow", "AWS", "Agents", "RAG",
   "NLP", "ML", "AI", "λ", "∂", "Σ", "∆", "⊕", "∞", "⟨ψ|", "|0⟩",
-  "Neo4j", "Flask", "Scikit", "Pandas", "NumPy", "Git",
+  "Flask", "Scikit", "Pandas", "NumPy", "Git", "Redis", "Kafka",
+  "LangSmith", "OpenAI", "Claude", "Embeddings", "Vector DB",
+  "FastAPI", "Neo4j", "Cypher", "GNN", "RLHF", "LoRA", "Attention",
+  "Transformer", "BERT", "GPT", "DFS", "BFS", "Dijkstra", "A*",
+  "O(n log n)", "O(1)", "∇", "∫", "∏", "⊆", "∀", "∃", "→",
+  "Multi-Agent", "Orchestration", "Graph RAG", "Semantic Search",
 ]
 
 interface Particle {
@@ -37,15 +42,15 @@ export default function FloatingGlyphs({ className = "" }: { className?: string 
     window.addEventListener("resize", resize)
 
     // Init particles
-    const N = Math.min(28, Math.floor((canvas.width * canvas.height) / 30000))
+    const N = Math.min(52, Math.floor((canvas.width * canvas.height) / 14000))
     particles.current = Array.from({ length: N }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
       vx: (Math.random() - 0.5) * 0.3,
       vy: (Math.random() - 0.5) * 0.3,
       word: WORDS[Math.floor(Math.random() * WORDS.length)],
-      opacity: Math.random() * 0.2 + 0.05,
-      targetOpacity: Math.random() * 0.2 + 0.05,
+      opacity: Math.random() * 0.28 + 0.12,
+      targetOpacity: Math.random() * 0.28 + 0.12,
       size: Math.random() * 4 + 10,
     }))
 
@@ -86,13 +91,13 @@ export default function FloatingGlyphs({ className = "" }: { className?: string 
         // Opacity drift
         p.opacity += (p.targetOpacity - p.opacity) * 0.02
         if (Math.abs(p.opacity - p.targetOpacity) < 0.005) {
-          p.targetOpacity = Math.random() * 0.18 + 0.04
+          p.targetOpacity = Math.random() * 0.28 + 0.12
         }
 
         // Draw
         ctx.save()
         ctx.font = `${p.size}px "JetBrains Mono", monospace`
-        ctx.fillStyle = `rgba(0, 217, 187, ${p.opacity})`
+        ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`
         ctx.fillText(p.word, p.x, p.y)
         ctx.restore()
       })

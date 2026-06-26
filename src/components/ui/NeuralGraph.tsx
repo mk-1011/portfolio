@@ -35,11 +35,11 @@ function Graph({ mouse }: { mouse: React.MutableRefObject<[number,number]> }) {
   }, [nodes])
 
   const nodeMat = useMemo(
-    () => new THREE.MeshBasicMaterial({ color: 0x00d9bb }),
+    () => new THREE.MeshBasicMaterial({ color: 0xe8e8e8 }),
     []
   )
   const accentMat = useMemo(
-    () => new THREE.MeshBasicMaterial({ color: 0x7c3aed }),
+    () => new THREE.MeshBasicMaterial({ color: 0x666666 }),
     []
   )
   const sphereGeo = useMemo(() => new THREE.SphereGeometry(0.06, 6, 6), [])
@@ -60,7 +60,7 @@ function Graph({ mouse }: { mouse: React.MutableRefObject<[number,number]> }) {
         <Line
           key={i}
           points={[a as [number,number,number], b as [number,number,number]]}
-          color="#00d9bb"
+          color="#888888"
           lineWidth={0.5}
           transparent
           opacity={0.18}

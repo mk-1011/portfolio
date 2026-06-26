@@ -4,6 +4,10 @@ import { Canvas, useFrame } from "@react-three/fiber"
 import { Environment, ContactShadows } from "@react-three/drei"
 import * as THREE from "three"
 
+// The pup's local-space center is ~y=0.46 (mid of leg-bottom to ear-tip).
+// BASE_Y offsets the group so the pup is centered at world y≈0.
+const BASE_Y = -0.46
+
 function Pup() {
   const groupRef  = useRef<THREE.Group>(null!)
   const tailRef   = useRef<THREE.Mesh>(null!)
@@ -12,7 +16,8 @@ function Pup() {
 
   useFrame((_, delta) => {
     timeRef.current += delta
-    groupRef.current.position.y = Math.sin(timeRef.current * 1.4) * 0.04
+    // Add BASE_Y so the float animation stays centered, not overriding the offset
+    groupRef.current.position.y = BASE_Y + Math.sin(timeRef.current * 1.4) * 0.04
     if (tailRef.current) {
       tailRef.current.rotation.z = Math.sin(timeRef.current * 7) * 0.45
     }
@@ -27,7 +32,7 @@ function Pup() {
   const white  = "#f0ede8"
 
   return (
-    <group ref={groupRef} position={[0, -0.35, 0]}>
+    <group ref={groupRef}>
       {/* Body */}
       <mesh position={[0, 0.28, 0]} castShadow>
         <capsuleGeometry args={[0.21, 0.38, 8, 16]} />
@@ -111,15 +116,15 @@ export default function Pup3D() {
   return (
     <div
       className="w-full max-w-xs h-64 rounded-2xl overflow-hidden"
-      style={{ background: "linear-gradient(135deg, #050510, #0a0a20, #08100a)" }}
+      style={{ background: "linear-gradient(135deg, #080808, #101010, #0c0c0c)" }}
     >
-      <Canvas camera={{ position: [0.3, 0.6, 2.4], fov: 45 }} shadows>
+      <Canvas camera={{ position: [0, 0.05, 2.3], fov: 44 }} shadows>
         <ambientLight intensity={0.5} />
         <directionalLight position={[3, 5, 3]} intensity={1.3} castShadow color="#fff8f0" />
-        <pointLight position={[-2, 3, 2]} intensity={0.4} color="#fb923c" />
+        <pointLight position={[-2, 3, 2]} intensity={0.4} color="#ffddbb" />
         <Suspense fallback={null}>
           <Pup />
-          <ContactShadows position={[0, -0.37, 0]} opacity={0.45} scale={3} blur={2} />
+          <ContactShadows position={[0, -0.62, 0]} opacity={0.45} scale={3} blur={2} />
           <Environment preset="sunset" />
         </Suspense>
       </Canvas>

@@ -14,7 +14,7 @@ export default function Footer() {
             <span className="text-teal glow-teal">{personal.initials}</span>
           </span>
           <span className="font-mono text-[10px] text-faint tracking-widest">
-            {toMorse(personal.name.split(" ")[0])}
+            {toMorse(personal.initials)}
           </span>
         </div>
 
@@ -27,7 +27,7 @@ export default function Footer() {
             href={personal.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-faint hover:text-teal transition-colors"
+            className="text-faint hover:text-teal transition-all duration-200 hover:-translate-y-0.5 hover:scale-110 inline-block"
             aria-label="GitHub"
           >
             <GithubIcon size={18} />
@@ -36,14 +36,14 @@ export default function Footer() {
             href={personal.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-faint hover:text-teal transition-colors"
+            className="text-faint hover:text-teal transition-all duration-200 hover:-translate-y-0.5 hover:scale-110 inline-block"
             aria-label="LinkedIn"
           >
             <LinkedinIcon size={18} />
           </a>
           <a
             href={`mailto:${personal.email}`}
-            className="text-faint hover:text-teal transition-colors"
+            className="text-faint hover:text-teal transition-all duration-200 hover:-translate-y-0.5 hover:scale-110 inline-block"
             aria-label="Email"
           >
             <Mail size={18} />

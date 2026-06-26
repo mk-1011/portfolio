@@ -22,7 +22,14 @@ export default function Contact() {
     const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
 
     if (!serviceId || !templateId || !publicKey) {
-      setStatus("error")
+      // Fallback: open mailto with form data pre-filled
+      const data = new FormData(formRef.current)
+      const name    = data.get("from_name")    as string
+      const email   = data.get("from_email")   as string
+      const subject = data.get("subject")      as string
+      const message = data.get("message")      as string
+      const body = `From: ${name} <${email}>\n\n${message}`
+      window.location.href = `mailto:${personal.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
       return
     }
 
@@ -136,7 +143,8 @@ export default function Contact() {
 
             {status === "error" && (
               <p className="font-mono text-xs text-mk-red text-center">
-                EmailJS not configured. Set up your .env.local — see CLAUDE.md for instructions.
+                Something went wrong. Try emailing directly at{" "}
+                <a href={`mailto:${personal.email}`} className="underline">{personal.email}</a>
               </p>
             )}
           </form>

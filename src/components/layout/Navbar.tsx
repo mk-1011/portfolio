@@ -7,13 +7,13 @@ import { Menu, X } from "lucide-react"
 import { personal } from "@/lib/data"
 
 const NAV_LINKS = [
-  { label: "About",      href: "/#about" },
+  { label: "About", href: "/#about" },
   { label: "Experience", href: "/#experience" },
-  { label: "Projects",   href: "/#projects" },
-  { label: "Skills",     href: "/#skills" },
-  { label: "Interests",  href: "/interests" },
-  { label: "Tools",      href: "/tools" },
-  { label: "Contact",    href: "/#contact" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Projects", href: "/#projects" },
+  // { label: "Interests",  href: "/interests" },
+  // { label: "Tools",      href: "/tools" },
+  { label: "Contact", href: "/#contact" },
 ]
 
 export default function Navbar() {
@@ -39,14 +39,14 @@ export default function Navbar() {
         <nav
           className="flex items-center justify-between px-5 h-14 rounded-2xl transition-all duration-500"
           style={{
-            background: "rgba(7, 7, 15, 0.82)",
+            background: "rgba(7, 6, 12, 0.82)",
             backdropFilter: "blur(20px)",
             WebkitBackdropFilter: "blur(20px)",
             border: scrolled
-              ? "1px solid rgba(0,217,187,0.25)"
+              ? "1px solid rgba(232,232,232,0.25)"
               : "1px solid rgba(255,255,255,0.06)",
             boxShadow: scrolled
-              ? "0 0 30px rgba(0,217,187,0.08), 0 8px 32px rgba(0,0,0,0.4)"
+              ? "0 0 30px rgba(232,232,232,0.08), 0 8px 32px rgba(0,0,0,0.4)"
               : "0 8px 32px rgba(0,0,0,0.3)",
           }}
         >
@@ -64,15 +64,14 @@ export default function Navbar() {
                 <li key={label}>
                   <Link
                     href={href}
-                    className={`relative px-3 py-1.5 rounded-lg text-[13px] font-mono transition-all duration-200 inline-block ${
-                      active ? "text-teal" : "text-muted hover:text-text"
-                    }`}
+                    className={`relative px-3 py-1.5 rounded-lg text-[13px] font-mono transition-all duration-200 inline-block ${active ? "text-teal" : "text-muted hover:text-text hover:bg-white/5"
+                      }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="nav-pill"
                         className="absolute inset-0 rounded-lg"
-                        style={{ background: "rgba(0,217,187,0.1)", border: "1px solid rgba(0,217,187,0.2)" }}
+                        style={{ background: "rgba(232,232,232,0.1)", border: "1px solid rgba(232,232,232,0.2)" }}
                         transition={{ type: "spring", stiffness: 300, damping: 30 }}
                       />
                     )}
@@ -91,10 +90,10 @@ export default function Navbar() {
             className="hidden md:inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-[13px] font-mono font-medium shrink-0 transition-all duration-200"
             style={{
               color: "var(--color-teal)",
-              border: "1px solid rgba(0,217,187,0.35)",
+              border: "1px solid rgba(232,232,232,0.35)",
               background: "transparent",
             }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(0,217,187,0.1)" }}
+            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(232,232,232,0.1)" }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "transparent" }}
           >
             Resume ↗
@@ -131,9 +130,9 @@ export default function Navbar() {
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="mt-2 rounded-2xl overflow-hidden"
               style={{
-                background: "rgba(7,7,15,0.95)",
+                background: "rgba(7,6,12,0.95)",
                 backdropFilter: "blur(20px)",
-                border: "1px solid rgba(0,217,187,0.15)",
+                border: "1px solid rgba(232,232,232,0.15)",
               }}
             >
               <div className="px-4 py-3 flex flex-col gap-1">

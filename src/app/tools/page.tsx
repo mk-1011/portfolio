@@ -1,15 +1,16 @@
 "use client"
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Timer, CheckSquare, CalendarDays, LayoutDashboard } from "lucide-react"
+import { Timer, CheckSquare, CalendarDays, LayoutDashboard, DollarSign } from "lucide-react"
 import Navbar from "@/components/layout/Navbar"
 import Footer from "@/components/layout/Footer"
 import Pomodoro from "@/components/tools/Pomodoro"
 import TaskManager from "@/components/tools/TaskManager"
 import MiniCalendar from "@/components/tools/MiniCalendar"
 import KanbanBoard from "@/components/tools/KanbanBoard"
+import FinanceTracker from "@/components/tools/FinanceTracker"
 
-type Tool = "pomodoro" | "tasks" | "kanban" | "calendar"
+type Tool = "pomodoro" | "tasks" | "kanban" | "calendar" | "finance"
 
 const TOOLS: Record<Tool, { icon: React.ElementType; label: string; desc: string; color: string }> = {
   pomodoro: {
@@ -35,6 +36,12 @@ const TOOLS: Record<Tool, { icon: React.ElementType; label: string; desc: string
     label: "Calendar",
     desc: "Monthly view with notes",
     color: "#f59e0b",
+  },
+  finance: {
+    icon: DollarSign,
+    label: "Finance",
+    desc: "Income, expenses & breakdown",
+    color: "#4ade80",
   },
 }
 
@@ -86,8 +93,11 @@ export default function ToolsPage() {
                   <motion.button
                     key={key}
                     onClick={() => setActive(key)}
-                    whileHover={{ x: 2 }}
-                    className="relative flex items-center gap-3 p-3 rounded-xl border text-left w-full transition-all duration-200"
+                    whileHover={{ x: 2, boxShadow: isActive ? `0 0 20px ${t.color}18` : `0 0 12px ${t.color}10` }}
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    className={`relative flex items-center gap-3 p-3 rounded-xl border text-left w-full transition-all duration-200 ${
+                      !isActive ? "hover:border-white/10" : ""
+                    }`}
                     style={{
                       borderColor: isActive ? `${t.color}50` : "var(--color-border)",
                       background:  isActive ? `${t.color}10` : "var(--color-surface)",
@@ -136,6 +146,7 @@ export default function ToolsPage() {
                   {active === "tasks"    && <TaskManager />}
                   {active === "kanban"   && <KanbanBoard />}
                   {active === "calendar" && <MiniCalendar />}
+                  {active === "finance"  && <FinanceTracker />}
                 </motion.div>
               </AnimatePresence>
             </div>

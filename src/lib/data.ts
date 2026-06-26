@@ -21,7 +21,7 @@ export const education = [
     degree: "M.S. Computer Science",
     school: "University of Florida",
     location: "Gainesville, FL",
-    period: "Aug 2025 – May 2027",
+    period: "Jan 2026 – Dec 2027",
     courses: ["Advanced Data Structures", "Distributed Systems", "Machine Learning Engineering"],
     gpa: null,
   },
@@ -202,37 +202,39 @@ export const interests = {
   anime: {
     title: "Anime",
     emoji: "⛩",
-    accent: "#e879f9",
+    accent: "#d4d4d4",
     tagline: "Stories that move worlds",
     description:
-      "Anime taught me that storytelling can be boundless. From the philosophical depth of Death Note and Monster to the raw energy of Attack on Titan — each series is its own universe. I love how anime explores emotions and ethics that live-action rarely dares to touch.",
+      "Anime taught me that storytelling can be boundless. From the raw energy of Naruto and Attack on Titan to the emotional depth of Frieren — each series is its own universe. I love how anime explores emotions and ethics that live-action rarely dares to touch.",
     favorites: [
-      { title: "Death Note", genre: "Psychological Thriller" },
+      { title: "Naruto", genre: "Action / Coming of Age" },
+      { title: "Jujutsu Kaisen", genre: "Dark Fantasy / Action" },
+      { title: "Demon Slayer", genre: "Action / Adventure" },
+      { title: "Frieren", genre: "Fantasy / Slice of Life" },
       { title: "Attack on Titan", genre: "Action / Drama" },
-      { title: "Fullmetal Alchemist: Brotherhood", genre: "Adventure / Philosophical" },
-      { title: "Monster", genre: "Psychological / Mystery" },
-      { title: "Steins;Gate", genre: "Sci-Fi / Time Travel" },
-      { title: "Violet Evergarden", genre: "Drama / Emotional" },
     ],
   },
-  f1: {
-    title: "Formula 1",
-    emoji: "🏎",
-    accent: "#ef4444",
-    tagline: "200mph + strategy + rain = perfection",
+  harrypotter: {
+    title: "Harry Potter",
+    emoji: "⚡",
+    accent: "#c0c0c0",
+    tagline: "Where logic meets magic",
     description:
-      "F1 is chess at 300 km/h. The engineering, the strategy calls, the tire games — it's as much a battle of minds as it is machines. I live for wet race chaos and underdog victories. Ferrari fan, though my heart breaks for it every season.",
-    facts: [
-      "Favorite driver: Carlos Sainz",
-      "Favorite circuit: Suzuka",
-      "Best race watched: 2021 Abu Dhabi (controversial but unforgettable)",
-      "Team: Ferrari 🐴",
+      "Harry Potter shaped the way I think about resilience, loyalty, and the power of knowledge. The wizarding world rewired my imagination — from the moral complexity of Snape to the intricate lore of Hogwarts. I still get shivers at the Deathly Hallows. Gryffindor at heart.",
+    house: "Gryffindor",
+    spells: [
+      { name: "Lumos",               color: "#ffd700", description: "Illuminates the wand tip"         },
+      { name: "Expecto Patronum",    color: "#a5b4fc", description: "Summons your silver guardian"     },
+      { name: "Wingardium Leviosa",  color: "#60a5fa", description: "Levitates objects at will"        },
+      { name: "Expelliarmus",        color: "#f87171", description: "Disarms your opponent"            },
+      { name: "Alohomora",           color: "#fbbf24", description: "Unlocks any door or lock"        },
+      { name: "Avada Kedavra",       color: "#4ade80", description: "The unforgivable killing curse"   },
     ],
   },
   pets: {
     title: "Pets & Animals",
     emoji: "🐾",
-    accent: "#fb923c",
+    accent: "#aaaaaa",
     tagline: "Unconditional, always",
     description:
       "Animals are the most honest beings on the planet. I grew up around dogs and have a deep love for all animals — from the loyalty of dogs to the mysterious independence of cats. If I could have a farm someday, I absolutely would.",
@@ -241,7 +243,7 @@ export const interests = {
   nature: {
     title: "Nature",
     emoji: "🌿",
-    accent: "#4ade80",
+    accent: "#909090",
     tagline: "The original algorithm",
     description:
       "Nature has always been my reset button. There's something deeply grounding about forests, mountains, and open skies — they put things in perspective faster than anything else. Long walks, sunrise views, and the sound of rain are my version of defragging.",
@@ -250,7 +252,7 @@ export const interests = {
   chess: {
     title: "Chess",
     emoji: "♟",
-    accent: "#a3a3a3",
+    accent: "#787878",
     tagline: "Every move is a conversation",
     description:
       "Chess is the purest test of long-term thinking. It mirrors software design — you plan several moves ahead, adapt to surprises, and sometimes sacrifice short-term for long-term gain. I'm a tactical player who loves aggressive openings.",
